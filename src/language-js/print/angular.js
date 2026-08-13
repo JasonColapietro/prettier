@@ -34,7 +34,13 @@ function printAngular(path, options, print) {
     case "NGMicrosyntax":
       return path.map(
         () => [
-          path.isFirst ? "" : isNgForOf(path) ? " " : [";", line],
+          path.isFirst
+            ? ""
+            : isNgForOf(path)
+              ? " "
+              : path.node.__isCommaSeparatedForLoopAlias
+                ? ", "
+                : [";", line],
           print(),
         ],
         "body",
@@ -72,7 +78,7 @@ function printAngular(path, options, print) {
     }
     case "NGMicrosyntaxLet":
       return [
-        "let ",
+        node.__isCommaSeparatedForLoopAlias ? "" : "let ",
         print("key"),
         node.value === null ? "" : [" = ", print("value")],
       ];
